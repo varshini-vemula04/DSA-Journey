@@ -1,0 +1,25 @@
+// Time: O(n^2), Best Case: O(n)
+// Auxiliary Space: O(1)
+
+#include <vector>
+using namespace std;
+
+class Solution {
+public:
+    vector<int> insertionSort(vector<int>& nums) {
+        int n = nums.size();
+
+        for(int i = 1; i < n; i++) {
+            int key = nums[i];
+            int j = i-1;
+
+            while(j >= 0 && nums[j] > key) {
+                nums[j+1] = nums[j];
+                j--;
+            }
+
+            nums[j+1] = key;
+        }
+        return nums;
+    }
+};
